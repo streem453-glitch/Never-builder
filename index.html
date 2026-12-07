@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>Never Builder — собери свой APK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <a class="brand" href="#" aria-label="Never Builder — главная">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>never<span class="brand-light">builder</span></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#builder">Конструктор</a>
+      <a href="#features">Возможности</a>
+      <a href="#how">Как работает</a>
+    </nav>
+    <div class="header-tools">
+      <a class="header-status" href="#builder"><span class="status-dot"></span> Сборщик онлайн</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Включить светлую тему" title="Переключить тему">
+        <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.2A8 8 0 0 1 8.8 4.8 8.4 8.4 0 1 0 19.2 15.2Z"/></svg>
+        <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55m11.04 11.04 1.55 1.55M2 12h2.2m15.6 0H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PROJECT. YOUR BUILD.</div>
+        <h1>Из архива<br>в <span class="accent-word">приложение</span><span class="title-dot">.</span></h1>
+        <p class="hero-description">Загрузи проект, укажи параметры и подготовь сборку APK в одном простом интерфейсе.</p>
+        <div class="hero-cta">
+          <a class="button button-dark" href="#builder">Начать сборку <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+          <span class="micro-note">Быстро. Понятно. Без лишнего.</span>
+        </div>
+        <div class="hero-meta">
+          <div><strong>01</strong><span>Загрузка проекта</span></div>
+          <div><strong>02</strong><span>Настройка</span></div>
+          <div><strong>03</strong><span>Результат</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Иллюстрация процесса сборки">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-spark spark-a"><svg viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/></svg></div>
+        <div class="art-spark spark-b"><svg viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26"/></svg></div>
+        <div class="art-card code-card">
+          <div class="window-dots"><b></b><b></b><b></b></div>
+          <div class="code-lines"><span></span><span></span><span></span><span></span></div>
+          <small>PROJECT / SOURCE</small>
+        </div>
+        <div class="core-object">
+          <div class="core-ring"></div>
+          <svg class="hero-cube" viewBox="0 0 260 260" role="img" aria-label="Геометрическая иллюстрация Never Builder">
+            <defs>
+              <linearGradient id="cubeFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b75ff"/><stop offset="1" stop-color="#5135d7"/></linearGradient>
+              <linearGradient id="cubeSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c9cff"/><stop offset="1" stop-color="#2450ad"/></linearGradient>
+              <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4baff"/><stop offset="1" stop-color="#795cff"/></linearGradient>
+              <filter id="cubeGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g class="cube-rotor" filter="url(#cubeGlow)">
+              <path class="cube-top-face" d="M130 28 220 79 130 131 40 79Z" fill="url(#cubeTop)"/>
+              <path class="cube-left-face" d="M40 79 130 131 130 232 40 180Z" fill="url(#cubeFront)"/>
+              <path class="cube-right-face" d="M130 131 220 79 220 180 130 232Z" fill="url(#cubeSide)"/>
+              <path d="M130 28 220 79 220 180 130 232 40 180 40 79Z" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="2"/>
+              <path d="M130 131V232M40 79l90 52 90-52M130 28v103" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.4"/>
+            </g>
+          </svg>
+          <div class="core-label">BUILD<br>ENGINE</div>
+        </div>
+        <div class="art-card apk-card">
+          <div class="file-symbol"><span></span><span></span><span></span></div>
+          <strong>APK</strong><small>PACKAGE READY</small>
+        </div>
+        <div class="art-caption"><span class="caption-pulse"></span> SYSTEM READY <b>v.01</b></div>
+      </div>
+    </section>
+
+    <section class="builder-section" id="builder">
+      <div class="section-heading reveal">
+        <div><span class="section-kicker">01 / BUILDER</span><h2>Твой проект.<br><em>Твой результат.</em></h2></div>
+        <p>Загрузи архив —<br>покажем вид приложения.</p>
+      </div>
+
+      <div class="builder-shell reveal">
+        <div class="builder-topline"><span>NEW BUILD SESSION</span><span class="session-id">NB — 001</span></div>
+        <div class="step-indicator">
+          <div class="step active" data-step="1"><span>01</span> Архив</div>
+          <div class="step-connector"></div>
+          <div class="step" data-step="2"><span>02</span> Превью</div>
+          <div class="step-connector"></div>
+          <div class="step" data-step="3"><span>03</span> Результат</div>
+        </div>
+
+        <div class="step-pane active" data-pane="1">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Выбрать архив проекта">
+            <input type="file" id="fileInput" accept=".zip,.rar,.7z" hidden>
+            <div class="upload-visual">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 43h-3a11 11 0 0 1-1-22 18 18 0 0 1 34-3 13 13 0 0 1 3 25h-5" /><path d="M32 49V28m-9 9 9-9 9 9" /></svg>
+            </div>
+            <span class="drop-label">ПЕРЕТАЩИ АРХИВ СЮДА</span>
+            <strong>или <u>выбери файл</u> на устройстве</strong>
+            <span class="file-types">ZIP <b>·</b> RAR <b>·</b> 7Z <b>·</b> до 500 МБ</span>
+            <div class="file-info hidden" id="fileInfo"><span class="file-chip">FILE</span><span id="fileName"></span><small id="fileSize"></small></div>
+          </div>
+          <div class="builder-actions"><span class="helper-text">Архив должен содержать файлы твоего проекта.</span><button class="button button-accent" id="toStep2" disabled>Продолжить <span class="inline-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></span></button></div>
+        </div>
+
+        <div class="step-pane" data-pane="2">
+          <div class="app-preview-layout preview-only-layout">
+            <div class="preview-stage preview-only-stage">
+              <div class="preview-stage-top"><span>APP ICON PREVIEW</span><span class="preview-live"><i></i> PREVIEW</span></div>
+              <div class="phone-preview realistic-phone">
+                <div class="phone-frame-highlight"></div>
+                <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
+                  <div class="phone-island"><i></i></div>
+                  <div class="phone-home-content">
+                    <div class="phone-greeting">Понедельник, 8 декабря</div>
+                    <div class="phone-big-clock">09:41</div>
+                    <div class="phone-weather"><span class="weather-sun"></span><span><b>24°</b><small>Ясно</small></span><span class="weather-place">Тирана</span></div>
+                    <div class="phone-app-grid">
+                      <div class="phone-app-item selected-app">
+                        <div class="preview-app-icon" id="previewIcon"><span id="previewMonogram">AP</span></div>
+                        <span class="preview-app-label" id="previewAppLabel">Моё приложение</span>
+                      </div>
+                      <div class="phone-app-item"><div class="system-app app-gallery"><i></i></div><span>Фото</span></div>
+                      <div class="phone-app-item"><div class="system-app app-music"><i></i></div><span>Музыка</span></div>
+                      <div class="phone-app-item"><div class="system-app app-settings"><i></i></div><span>Настройки</span></div>
+                    </div>
+                    <div class="phone-dock"><i class="dock-phone"></i><i class="dock-chat"></i><i class="dock-browser"></i><i class="dock-camera"></i></div>
+                  </div>
+                  <div class="phone-gesture"></div>
+                </div>
+              </div>
+              <div class="preview-caption"><b id="previewArchiveName">Твоё приложение</b><span>Так будет выглядеть его значок и название на главном экране телефона</span></div>
+            </div>
+          </div>
+          <div class="preview-note"><span class="preview-note-mark">i</span><span>Это визуальный пример. Название берётся из имени загруженного архива. Настраивать здесь ничего не нужно.</span></div>
+          <div class="builder-actions"><button class="button button-quiet" id="backToStep1">Назад</button><button class="button button-accent" id="buildBtn">Продолжить <span class="inline-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></span></button></div>
+        </div>
+
+        <div class="step-pane" data-pane="3">
+          <div class="build-progress hidden" id="buildProgress">
+            <div class="progress-head"><span id="progressText">Подготовка проекта…</span><b id="progressPercent">0%</b></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <p class="helper-text">Демонстрация интерфейса. Для реальной компиляции APK требуется подключить сервер сборки.</p>
+          </div>
+          <div class="success hidden" id="successBox">
+            <div class="success-mark">✓</div><span class="section-kicker">PREVIEW COMPLETE</span>
+            <h3>Этапы интерфейса пройдены.</h3>
+            <p>Сейчас сайт показывает демонстрационный процесс. Реальный APK не создаётся без серверного build-backend.</p>
+            <div class="builder-actions"><button class="button button-quiet" id="restartBtn">Новая сессия</button><a class="button button-accent" href="#telegram">Связаться <span class="inline-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="builder-footnote"><span class="footnote-mark">i</span> Файлы обрабатываются только после подключения серверной части. Эта версия — фронтенд-шаблон.</div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-heading reveal">
+        <div><span class="section-kicker">02 / FEATURES</span><h2>Ничего лишнего.<br><em>Только нужное.</em></h2></div>
+        <p>Чистый рабочий процесс<br>от архива до результата.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large reveal"><span class="feature-index">01 — FLOW</span><div class="feature-icon icon-upload"><i></i><i></i></div><h3>Простая загрузка</h3><p>Перетащи архив в область загрузки или выбери его с устройства.</p><span class="feature-line"></span></article>
+        <article class="feature-card reveal"><span class="feature-index">02 — CONTROL</span><div class="feature-icon icon-sliders"><i></i><i></i><i></i></div><h3>Гибкие параметры</h3><p>Настрой имя приложения, пакет, версию и профиль.</p><span class="feature-line"></span></article>
+        <article class="feature-card reveal"><span class="feature-index">03 — MOTION</span><div class="feature-icon icon-orbit"><i></i><i></i><i></i></div><h3>Живой интерфейс</h3><p>Плавные переходы, аккуратные состояния и понятная обратная связь.</p><span class="feature-line"></span></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-inner reveal"><span class="section-kicker">03 / WORKFLOW</span><h2>Три шага.<br><em>Один понятный процесс.</em></h2>
+        <div class="workflow">
+          <div><b>01</b><span class="workflow-line"></span><h3>Загрузи архив</h3><p>Выбери исходные файлы проекта.</p></div>
+          <div><b>02</b><span class="workflow-line"></span><h3>Задай параметры</h3><p>Укажи основные данные приложения.</p></div>
+          <div><b>03</b><span class="workflow-line"></span><h3>Подключи сборку</h3><p>Серверная часть создаст итоговый APK.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="telegram">
+    <div class="footer-top"><div><span class="section-kicker">HAVE A QUESTION?</span><h2>Есть вопросы?<br><em>Напиши мне.</em></h2></div><div class="footer-cta-wrap"><p>Откроется подтверждение перед переходом в Telegram.</p><button class="telegram-button" id="telegramButton"><span class="telegram-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.6 18.2 19c-.2 1-1 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.6 12.4.8 10.9c-1-.3-1-1 .2-1.5L19.7 2c.9-.3 1.9.2 1.7 2.6Z"/></svg></span>Написать в Telegram <span class="telegram-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></span></button></div></div>
+    <div class="footer-bottom"><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>never<span class="brand-light">builder</span></span></a><span>© 2026 NEVER BUILDER</span><span>BUILT WITH INTENTION.</span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="telegramModal" aria-hidden="true">
+    <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+      <div class="modal-symbol"><span></span><span></span><span></span></div>
+      <span class="section-kicker">EXTERNAL LINK</span>
+      <h2 id="modalTitle">Переходим<br><em>в Telegram?</em></h2>
+      <p id="modalDescription">Ты собираешься открыть личный профиль <b>@F1uxfg</b>. Продолжить?</p>
+      <div class="modal-actions"><button class="button button-quiet" id="modalCancel">Отмена</button><a class="button button-accent" id="modalContinue" href="https://t.me/F1uxfg" target="_blank" rel="noopener noreferrer">Перейти <span class="inline-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+                                                          </html>
