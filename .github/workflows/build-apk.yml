@@ -1,0 +1,54 @@
+
+name: Never Builder APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "input/project.zip"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Check archive
+        run: |
+          python3 -c "import zipfile; z=zipfile.ZipFile('input/project.zip'); print('ZIP OK'); z.testzip()"
+
+      - name: Extract project
+        run: |
+          mkdir project
+          unzip input/project.zip -d project
+
+      - name: Find Gradle
+        run: |
+          find project -name gradlew -type f
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          cd "$(dirname "$(find project -name gradlew -type f | head -1)")"
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeverBuilder-APK
+          path: project/**/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          
